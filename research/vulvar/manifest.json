@@ -1,0 +1,50 @@
+{
+  "topic": "vulvar cancer",
+  "year": "2026",
+  "snapshotDate": "2026-11-23",
+  "retrievedAt": "2026-11-23T00:55:15.604Z",
+  "source": "ClinicalTrials.gov API v2",
+  "tool": "scripts/fetch-vulvar-trials-2026.mjs",
+  "queries": [
+    {
+      "key": "vulvar_cancer",
+      "keyword": "vulvar cancer",
+      "note": "英文标准病种名"
+    },
+    {
+      "key": "vulvar_neoplasm",
+      "keyword": "vulvar neoplasm",
+      "note": "英文 MeSH 上位病种词"
+    },
+    {
+      "key": "vulvar_scc",
+      "keyword": "vulvar squamous cell carcinoma",
+      "note": "最常见病理亚型（外阴鳞状细胞癌）"
+    },
+    {
+      "key": "vin",
+      "keyword": "vulvar intraepithelial neoplasia",
+      "note": "外阴癌前病变（uVIN / dVIN）"
+    }
+  ],
+  "recordCount": 304,
+  "dbCount": 304,
+  "sourceStatusRows": 4,
+  "relevantCount": 269,
+  "recruitingCount": 60,
+  "chinaSiteCount": 32,
+  "honesty": {
+    "sourceApi": "https://clinicaltrials.gov/api/v2/studies",
+    "offlineCorpora": "当前快照直接采自 ClinicalTrials.gov API v2 公开登记接口；ChiCTR/CDE 离线语料未覆盖外阴癌，如需国内中心补充需现场联网核验官方登记库",
+    "statusWording": "登记状态 ≠ 有效 ≠ 安全 ≠ 可入组；快照随时间过期，实际入组资格以研究中心与主诊医生核实为准",
+    "mergeRule": "按 NCT 登记号唯一去重合并，保留命中过的查询词来源（mergedSources）"
+  },
+  "files": {
+    "trials-2026.jsonl": {
+      "sha256": "596536b36c679687c892d9055da286b3200b212f305775eadcb21ddca81958d2"
+    },
+    "vulvar_trials_2026.sqlite": {
+      "sha256": "2808f7a7acca4b70aa95a866c79231e64c09e15ea056548ffdc340ec6e62f6c2"
+    }
+  }
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="healing-paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>小槿宝 VulvaPal · 外阴癌工作台（交互原型 v0.1）</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="primer.css">
+  <link rel="stylesheet" href="page-view.css">
+</head>
+<body class="pv-scope">
+  <a class="skip" href="#main">跳到主要内容</a>
+  <div class="prototype-bar" id="liveBanner">
+    <span>交互原型 v0.1 · 全部为模拟资料 · 虚构合成示例（0 患者访谈 · 0 临床审核）</span>
+    <span>仅本页演示 · 未接入 DSH/AI</span>
+  </div>
+  <div class="workspace">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" id="brand-mark" aria-hidden="true">槿</span>
+        <span class="brand-txt">
+          <strong>小槿宝</strong>
+          <span>VulvaPal · 外阴癌</span>
+        </span>
+      </div>
+      <button type="button" class="profile profile-btn" data-action="profiles" aria-haspopup="dialog">
+        <span class="avatar" id="profile-avatar">陈</span>
+        <span class="profile-meta">
+          <b id="profile-name">陈秀兰</b>
+          <span id="profile-meta-tag">FIGO IB 期 · 术后第 12 天（愈合与苔藓维持期）</span>
+        </span>
+        <span class="profile-caret" aria-hidden="true">⌄</span>
+      </button>
+      <nav id="nav" aria-label="一级导航"></nav>
+      <div class="sidebar-bottom">
+        <div class="eyebrow">小 X 宝家族 · NCCN #59</div>
+        <p class="small-note">仅回顾，不解读；不做诊断或分期推算；私密记录默认三出口隔离。</p>
+        <button type="button" class="text-button" data-action="about">关于小槿宝与版本说明</button>
+      </div>
+    </aside>
+    <div class="work-area">
+      <header class="topbar">
+        <div class="breadcrumb">小槿宝 VulvaPal · 外阴癌 / <b id="breadcrumb">看板</b></div>
+        <div class="top-actions">
+          <button type="button" class="status" id="ready-store" data-action="open-store">资料目录 <b>未选择</b></button>
+          <button type="button" class="status" id="agent-toggle" data-action="agent-toggle" aria-expanded="false" aria-controls="agent-pane">AI 对话（演示）</button>
+          <button type="button" data-action="settings">设置</button>
+          <button type="button" id="font-toggle" data-action="font" aria-pressed="false">大字 Aa</button>
+          <button type="button" class="icon-button primer-entry" data-primer-open aria-label="疾病概要：定义、医学资料规范和指南情况、目前治疗全景概要、发展趋势（整页）" title="疾病概要（整页）">?</button>
+          <span class="ver-chip" id="ver-chip">v0.1.0</span>
+        </div>
+      </header>
+      <div class="app-body">
+        <main id="main" tabindex="-1"></main>
+        <div id="agent-splitter" role="separator" aria-orientation="vertical" aria-valuemin="25" aria-valuemax="45" aria-valuenow="35" aria-label="AI 面板宽度分隔线，可用左右方向键调整" hidden></div>
+        <aside id="agent-pane" class="agent-pane" aria-label="AI 对话（演示）" hidden>
+          <div class="agent-head">
+            <b>AI 对话（演示）</b>
+            <button type="button" class="text-button" data-action="agent-hide" aria-label="收起 AI 面板">收起</button>
+          </div>
+          <div class="agent-body" id="agent-body">
+            <div class="agent-msg bot">演示说明：本原型未接入模型。装入 DSH Desktop 后由右侧原生 AI 对话面板承接，草稿只填入不自动发送，且所有标记为私密的记录已自动隔离，不进入 AI 上下文。</div>
+          </div>
+          <div class="agent-foot">
+            <label class="small-note" for="agent-input">草稿框（演示态：仅填不发，私密记录不带入）</label>
+            <textarea id="agent-input" rows="2" placeholder="演示原型未接通 AI；草稿只填不发，输入内容不会被发送或上传"></textarea>
+            <button type="button" class="primary" disabled>发送（未接通）</button>
+          </div>
+        </aside>
+      </div>
+      <footer class="footer">
+        <span>仅回顾，不解读 · 切缘与阈值仅作客观对照 · 解读归医生 · 0 患者访谈 0 临床审核</span>
+        <span class="ver-line"><b id="app-version">v0.1.0</b><em id="app-build">2026-11-23</em></span>
+      </footer>
+    </div>
+  </div>
+  <dialog id="dialog">
+    <div class="dialog-head">
+      <div>
+        <span class="eyebrow" id="dialog-eyebrow">说明</span>
+        <h2 id="dialog-title"></h2>
+      </div>
+      <button type="button" class="icon-button" data-action="dialog-close" aria-label="关闭">✕</button>
+    </div>
+    <div class="dialog-body" id="dialog-body"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="demo-data.js"></script>
+  <script src="trial-match.js"></script>
+  <script src="primer-data.js"></script>
+  <script src="primer.js"></script>
+  <script src="page-view.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

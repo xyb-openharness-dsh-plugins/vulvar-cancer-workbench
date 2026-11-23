@@ -1,0 +1,28 @@
+{
+  "packageName": "@xyb-community/vulvar-cancer-workbench",
+  "title": "小槿宝 VulvaPal · 外阴癌（Vulvar Cancer）患者与照护者工作台",
+  "repository": "https://github.com/xyb-openharness-dsh-plugins/vulvar-cancer-workbench",
+  "description": "外阴癌（Vulvar Cancer · 小槿宝 VulvaPal · NCCN #59）患者与照护者的本机优先工作台：2021 FIGO 分期与浸润深度/手术切缘档案、HPV/p16 与 p53/硬化性苔藓双路径记录、前哨淋巴结（SLN）与腹股沟清扫（IFLD）随访、会阴伤口愈合与双下肢淋巴水肿周径监测、外照射放疗皮肤反应护理及私密健康三出口分级管理",
+  "slug": "vulvar",
+  "layoutMode": "business-first",
+  "businessWidth": 0.65,
+  "targetUsers": "外阴癌患者本人、癌前病变/硬化性苔藓高危随访者及协助记录的家属照护者",
+  "scenario": "外阴活检与 HPV/p53 双通路病理建档、2021 FIGO 分期与切缘/腹股沟淋巴结手术记录、术后会阴切口愈合与下肢淋巴水肿腿围差监测、辅助/根治放疗湿性脱皮护理、SCC-Ag 与外阴皮损自查随访及复诊沟通准备",
+  "coreFlow": [
+    "进入工作台并配置本机病历持久化安全目录",
+    "录入并追踪 SCC-Ag、血红蛋白 Hb、白蛋白 Alb、CRP、双下肢腿围差（淋巴水肿）、伤口愈合评分、外阴疼痛/瘙痒评分与放疗皮肤反应分级等核心监测指标",
+    "记录手术切缘与 SLN/IFLD 淋巴结病理、硬化性苔藓维持用药、放化疗周期、会阴伤口与淋巴水肿护理流水",
+    "检索匹配外阴癌临床试验并导出复诊沟通摘要（私密记录三出口隔离）"
+  ],
+  "completion": "完成外阴癌 2021 FIGO 分期与双通路病理建档、手术切缘与腹股沟淋巴结追踪、会阴伤口与下肢淋巴水肿周径监测、临床试验匹配及复诊摘要导出，全量持久化于本机 SQLite",
+  "disease": {
+    "name": "外阴癌",
+    "en": "Vulvar Cancer",
+    "slug": "vulvar",
+    "brandZh": "小槿宝",
+    "brandEn": "VulvaPal",
+    "catalogNo": "NCCN #59",
+    "logoChar": "槿",
+    "icd10": "C51"
+  }
+}

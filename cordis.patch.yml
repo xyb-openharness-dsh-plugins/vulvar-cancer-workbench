@@ -1,0 +1,5 @@
+- insert:
+    - id: vulvar-main
+      name: "@xyb-community/vulvar-cancer-workbench"
+      config:
+        root: !!js dshHomePath('vulvar')
