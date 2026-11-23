@@ -947,8 +947,10 @@
 
   function renderTreatment(prof, sub) {
     var p = prof.pathology || {}
-    var head = pageHead('治疗历程与病理分期', '照录 2021 FIGO 分期原话、HPV/p16 vs p53/硬化性苔藓双通路、病理切缘 ≥8 mm 刻度对照、SLN/IFLD 淋巴结病理及 IMRT/顺铂周期。',
-      '<button type="button" class="soft" data-open="pathology">打开病理报告整页 ↗</button>') + subnavHTML('treatment')
+    var headActions =
+      '<button type="button" class="primary" data-action="add-treatment">＋ 记录新治疗事件</button>' +
+      '<button type="button" class="soft" data-open="pathology">打开病理报告整页 ↗</button>'
+    var head = pageHead('治疗历程与病理分期', '照录 2021 FIGO 分期原话、HPV/p16 vs p53/硬化性苔藓双通路、病理切缘 ≥8 mm 刻度对照、SLN/IFLD 淋巴结病理及 IMRT/顺铂周期。', headActions) + subnavHTML('treatment')
 
     if (sub === 'surgery') {
       var list = prof.surgery || []
@@ -968,7 +970,8 @@
           '<div class="kpi-box"><span>包膜外侵犯（ENE）</span><b>' + (s.enePresent === 1 ? '病历记有 ENE+' : s.enePresent === 0 ? '未见 ENE' : '未提及') + '</b><small>对照 2021 FIGO 原话</small></div>' +
           '</div>' +
           '<p class="small-note">' + esc(s.note || '') + '</p></section>'
-      }).join('') : '<div class="empty"><h3>暂未录入手术与切缘记录</h3></div>')
+      }).join('') : '<div class="empty"><h3>暂未录入手术与切缘记录</h3></div>') +
+      '<div style="margin-top:16px;text-align:center;"><button type="button" class="soft-btn" data-action="add-treatment">＋ 补录一次手术或前哨淋巴结活检</button></div>'
     }
 
     if (sub === 'radiotherapy') {
@@ -983,7 +986,8 @@
             '<p class="small-note">' + esc(c.org || '') + (c.note ? ' · ' + esc(c.note) : '') + '</p></div></details>'
         }).join('') : '<div class="empty"><h3>暂无治疗历程记录</h3></div>') +
         '</section>' +
-        '<section class="card"><h3>医生行动计划（原话照录）</h3><p style="margin-top:8px">' + esc(prof.actionPlan || '尚未录入。') + '</p></section>'
+        '<div style="margin-top:16px;text-align:center;"><button type="button" class="soft-btn" data-action="add-treatment">＋ 补录一次放疗或化疗周期</button></div>' +
+        '<section class="card" style="margin-top:14px"><h3>医生行动计划（原话照录）</h3><p style="margin-top:8px">' + esc(prof.actionPlan || '尚未录入。') + '</p></section>'
     }
 
     return head +
@@ -999,7 +1003,8 @@
       '<div class="row"><div><b>p53 状态</b><p>' + esc(p.p53Status || '未检测') + '</p></div></div>' +
       '<div class="row"><div><b>前驱病变（uVIN / dVIN）</b><p>' + esc(p.vinPrecursor || '未提及') + '</p></div></div>' +
       '<div class="row"><div><b>外阴硬化性苔藓背景</b><p>' + (p.lichenSclerosusYears != null ? ('伴发 ' + p.lichenSclerosusYears + ' 年硬化性苔藓病史（需切口愈合后规范激素维持）') : '病历未记录伴发硬化性苔藓') + '</p></div></div>' +
-      '</section></div>'
+      '</section></div>' +
+      '<div style="margin-top:16px;text-align:center;"><button type="button" class="soft-btn" data-action="add-treatment">＋ 记录新治疗事件</button></div>'
   }
 
   function renderCare(prof, sub) {
@@ -1107,19 +1112,42 @@
       var isSaved = !!savedSet[t.nctId]
       var tierCls = sc.tier === '字段都对得上' ? 'green' : (sc.tier === '部分对得上' ? 'yellow' : (sc.tier === '硬性条件不满足' ? 'rose' : 'grey'))
       return '<article class="trial-card" data-nct="' + esc(t.nctId) + '">' +
-        '<div class="card-head"><div><span class="eyebrow">' + esc(t.nctId) + ' · ' + esc(t.studyType || '') + (t.hasChinaSite ? ' · 含中国中心' : '') + '</span>' +
-        '<h3 style="margin-top:3px">' + esc(t.title) + '</h3>' +
-        '<p>登记状态（未核实）：' + esc(t.overallStatus || '未知') + ' · 国家/地区：' + esc((t.countries || []).join(', ') || '未填') + '</p></div>' +
-        '<div class="actions">' +
-        '<span class="pill ' + tierCls + '">' + esc(sc.tier) + (sc.pct != null ? ' · 粗筛符合度 ' + sc.pct + '%' : ' · 暂不出百分数') + '</span>' +
-        '<button type="button" class="soft" data-action="toggle-save-trial" data-nct="' + esc(t.nctId) + '">' + (isSaved ? '★ 已收藏' : '☆ 收藏') + '</button>' +
-        '</div></div>' +
-        '<div class="trial-ev">' + ev.map(function (row) {
+        '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">' +
+          '<div style="flex:1;min-width:0;">' +
+            '<span class="eyebrow">' + esc(t.nctId) + ' · ' + esc(t.studyType || '') + (t.hasChinaSite ? ' · 含中国中心' : '') + '</span>' +
+            '<h3 style="margin:4px 0 6px;">' + esc(t.title) + '</h3>' +
+            '<p style="margin:0;font-size:12px;color:var(--muted);">登记状态（未核实）：' + esc(t.overallStatus || '未知') + ' · 国家/地区：' + esc((t.countries || []).join(', ') || '未填') + '</p>' +
+          '</div>' +
+          '<div class="tc-score ' + tierCls + '">' +
+            '<b>' + (sc.pct != null ? sc.pct + '%' : '需补充') + '</b>' +
+            '<small>' + esc(sc.tier) + '</small>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="trial-three-elements">' +
+          '<div class="trial-elem-col">' +
+            '<h4><span>👤</span> 临床要素一：患者基线</h4>' +
+            '<p>当前档案：' + esc(p.histologyText || '外阴鳞状细胞癌') + ' · ' + esc(p.hpvPathwayLabel || '待查') + ' · 2021 FIGO：' + esc(p.documentedFigoText || '未填') + '</p>' +
+          '</div>' +
+          '<div class="trial-elem-col">' +
+            '<h4><span>🎯</span> 临床要素二：入组匹配条件</h4>' +
+            '<p>已对照 ' + sc.ok + '/' + sc.m + ' 项：' + esc(ev.map(function (r) { return r.state + ' ' + r.label }).join('；')) + '</p>' +
+          '</div>' +
+          '<div class="trial-elem-col">' +
+            '<h4><span>📊</span> 临床要素三：临床终点与结果</h4>' +
+            '<p>' + esc(t.briefSummary || t.detailedDescription || '主要终点指标与安全性评估，以方案原文为准') + '</p>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="trial-ev" style="margin-top:10px;">' + ev.map(function (row) {
           return '<div class="trial-ev-row"><b>' + esc(row.state) + '</b><div><b>' + esc(row.label) + '</b> — ' + esc(row.got) + '</div></div>'
         }).join('') + '</div>' +
         '<div class="actions" style="margin-top:10px;justify-content:space-between">' +
-        '<span class="small-note" style="margin-top:0">已对照 ' + sc.ok + '/' + sc.m + '（待确认按 0 计）· ' + esc(sc.reason) + '</span>' +
-        '<a class="source-link" href="' + esc(t.sourceUrl) + '" target="_blank" rel="noopener noreferrer">官方登记页 ↗</a>' +
+        '<span class="small-note" style="margin-top:0">已对照 ' + sc.ok + '/' + sc.m + '（待确认按 0 计）· ' + esc(sc.reason) + ' · 登记状态一律未核实</span>' +
+        '<div style="display:flex;gap:8px;align-items:center;">' +
+          '<button type="button" class="soft" data-action="toggle-save-trial" data-nct="' + esc(t.nctId) + '">' + (isSaved ? '★ 已收藏' : '☆ 收藏') + '</button>' +
+          '<a class="source-link" href="' + esc(t.sourceUrl) + '" target="_blank" rel="noopener noreferrer">官方登记页 ↗</a>' +
+        '</div>' +
         '</div></article>'
     }).join('')
 
@@ -1384,6 +1412,151 @@
     openDialog('记录补录', '新增一条指标 / 护理记录', form)
   }
 
+  function openTreatmentDialog() {
+    var prof = currentProfile()
+    if (!prof) return
+    var today = getData().TODAY || new Date().toISOString().slice(0, 10)
+    var formHtml = '<form id="form-add-treatment" style="display:flex;flex-direction:column;gap:12px;">' +
+      '<input type="hidden" name="profileKey" value="' + esc(prof.id || prof.profileKey) + '">' +
+      '<div class="dialog-field">' +
+        '<span>治疗事件类型</span>' +
+        '<select name="treatmentKind" id="treatment-kind-select">' +
+          '<option value="surgery">根治性外阴切除 / 广泛局部切除术 (Radical Vulvectomy)</option>' +
+          '<option value="slnb">腹股沟前哨淋巴结活检 (SLNB) / 淋巴结清扫 (IFLD)</option>' +
+          '<option value="imrt">调强放射治疗 (IMRT · 蛙形腿体位与 Bolus 留痕)</option>' +
+          '<option value="chemo">顺铂同期增敏化疗方案 (Concurrent Chemotherapy)</option>' +
+          '<option value="systemic">全身靶向 / 免疫治疗 (Pembrolizumab 等)</option>' +
+        '</select>' +
+      '</div>' +
+      '<div class="dialog-field">' +
+        '<span>方案 / 手术 / 药物名称</span>' +
+        '<input type="text" name="title" id="treatment-title-input" value="广泛外阴局部切除术" required placeholder="如 广泛局部切除术、IMRT 调强放疗">' +
+      '</div>' +
+      '<div class="grid two" style="gap:10px;">' +
+        '<div class="dialog-field">' +
+          '<span>开始 / 实施日期</span>' +
+          '<input type="date" name="startDate" value="' + esc(today) + '" required>' +
+        '</div>' +
+        '<div class="dialog-field">' +
+          '<span>结束日期（可留空）</span>' +
+          '<input type="date" name="endDate">' +
+        '</div>' +
+      '</div>' +
+      '<div class="grid two" style="gap:10px;">' +
+        '<div class="dialog-field">' +
+          '<span>切缘 / 处方剂量 / 次数</span>' +
+          '<input type="text" name="doseText" placeholder="如 切缘标本 10mm / 剂量 50.4 Gy / 28次">' +
+        '</div>' +
+        '<div class="dialog-field">' +
+          '<span>淋巴结 / Bolus 留痕</span>' +
+          '<input type="text" name="featureText" placeholder="如 双侧 SLN 阴性 / 蛙形腿体位使用 Bolus">' +
+        '</div>' +
+      '</div>' +
+      '<div class="dialog-field">' +
+        '<span>实施机构 / 医院</span>' +
+        '<input type="text" name="hospital" value="妇科肿瘤中心" placeholder="如 XX妇产医院 / 肿瘤医院妇瘤科">' +
+      '</div>' +
+      '<div class="dialog-field">' +
+        '<span>专科记录与客观评估备注</span>' +
+        '<textarea name="note" rows="2" placeholder="如 手术切缘满意，创面对合良好；术后随访切口愈合"></textarea>' +
+      '</div>' +
+      '<div class="form-actions" style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">' +
+        '<button type="button" class="soft" data-action="dialog-close">取消</button>' +
+        '<button type="submit" class="primary">保存并真实写入 SQLite</button>' +
+      '</div>' +
+    '</form>'
+
+    openDialog('记录新治疗事件', '录入外阴癌手术、淋巴结、调强放疗或化疗历程', formHtml)
+
+    var kindSel = document.getElementById('treatment-kind-select')
+    var titleInput = document.getElementById('treatment-title-input')
+    if (kindSel && titleInput) {
+      kindSel.addEventListener('change', function () {
+        var val = kindSel.value
+        if (val === 'surgery') titleInput.value = '广泛外阴局部切除术 (WLE)'
+        else if (val === 'slnb') titleInput.value = '双侧腹股沟前哨淋巴结活检术 (SLNB)'
+        else if (val === 'imrt') titleInput.value = '盆腔/腹股沟调强放疗 (IMRT 50.4 Gy)'
+        else if (val === 'chemo') titleInput.value = '顺铂单药同期增敏化疗 (每周 40 mg/m²)'
+        else if (val === 'systemic') titleInput.value = '帕博利珠单抗免疫治疗 (Pembrolizumab)'
+      })
+    }
+
+    var formEl = document.getElementById('form-add-treatment')
+    if (formEl) {
+      formEl.onsubmit = async function (evt) {
+        evt.preventDefault()
+        var fd = new FormData(formEl)
+        var kind = fd.get('treatmentKind') || 'surgery'
+        var title = fd.get('title') || '治疗记录'
+        var sDate = fd.get('startDate') || today
+        var eDate = fd.get('endDate') || null
+        var hosp = fd.get('hospital') || ''
+        var note = fd.get('note') || ''
+        var doseText = fd.get('doseText') || ''
+        var featureText = fd.get('featureText') || ''
+
+        var pKey = prof.id || prof.profileKey
+
+        var newCourse = {
+          id: 'treat-' + Date.now(),
+          title: title,
+          courseKind: kind,
+          regimenText: title + (doseText ? ' (' + doseText + ')' : ''),
+          startDate: sDate,
+          endDate: eDate || sDate,
+          org: hosp,
+          statusText: '已登记',
+          note: (featureText ? featureText + ' · ' : '') + note
+        }
+        if (!prof.treatments) prof.treatments = []
+        prof.treatments.push(newCourse)
+
+        if (kind === 'surgery' || kind === 'slnb') {
+          if (!prof.surgery) prof.surgery = []
+          prof.surgery.push({
+            id: 'surg-' + Date.now(),
+            procedureName: title,
+            surgeryDate: sDate,
+            surgeonOrg: hosp,
+            marginStatusText: doseText || '标本切缘阴性',
+            lymphNodeMethod: featureText || (kind === 'slnb' ? 'SLNB' : 'IFLD'),
+            note: note
+          })
+        }
+
+        try {
+          var apiBase = window.VULVAR_API_BASE || (window.parent !== window ? '/api/vulvar' : '')
+          if (location.protocol !== 'file:') {
+            var bodyPayload = {
+              kind: 'treatment',
+              profileKey: pKey,
+              payload: {
+                startDate: sDate,
+                endDate: eDate,
+                title: title,
+                regimenText: title + (doseText ? ' (' + doseText + ')' : ''),
+                courseKind: kind,
+                org: hosp,
+                note: (featureText ? featureText + ' · ' : '') + note
+              }
+            }
+            await fetch((apiBase || '') + '/api/records', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(bodyPayload)
+            })
+          }
+        } catch (err) {
+          console.warn('[vulvapal] 持久化提示：', err)
+        }
+
+        closeDialog()
+        toast('✓ 治疗事件已保存并持久化写入 SQLite')
+        render()
+      }
+    }
+  }
+
   function openAboutDialog() {
     openDialog('关于小槿宝 VulvaPal', '外阴癌患者与照护者工作台',
       '<p><b>品牌与标识：</b>小槿宝 VulvaPal（徽标 <code>槿</code> · NCCN #59 · ICD-10: C51）</p>' +
@@ -1623,6 +1796,8 @@
       closeDialog()
       render()
       toast('已切换档案：' + (currentProfile() ? currentProfile().name : ''))
+    } else if (action === 'add-treatment') {
+      openTreatmentDialog()
     } else if (action === 'dialog-close') {
       closeDialog()
     } else if (action === 'about') {

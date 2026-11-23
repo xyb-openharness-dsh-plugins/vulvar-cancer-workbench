@@ -1,6 +1,6 @@
 {
   "name": "@xyb-community/vulvar-cancer-workbench",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "外阴癌（Vulvar Cancer · 小槿宝 VulvaPal · NCCN #59）患者与照护者的本机优先工作台：2021 FIGO 分期与浸润深度/手术切缘档案、HPV/p16 与 p53/硬化性苔藓双路径记录、前哨淋巴结（SLN）与腹股沟清扫（IFLD）随访、会阴伤口愈合与双下肢淋巴水肿周径监测、外照射放疗皮肤反应护理及私密健康三出口分级管理",
   "private": true,
   "type": "module",

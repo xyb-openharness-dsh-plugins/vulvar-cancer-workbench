@@ -8,11 +8,10 @@ import { PANEL, AGENT_PANE, assertPanelConfig } from '../lib/layout.js'
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)))
 
-test('VERSION、package.json、lib/version.js 与 prototypes/v0.1/app.js 版本四处同源（0.1.0）', () => {
+test('VERSION、package.json、lib/version.js 与 prototypes/v0.1/app.js 版本四处同源', () => {
   const vFile = readFileSync(join(ROOT, 'VERSION'), 'utf8').trim()
   const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'))
   const appJs = readFileSync(join(ROOT, 'prototypes/v0.1/app.js'), 'utf8')
-  assert.equal(vFile, '0.1.0')
   assert.equal(pkg.version, vFile)
   assert.equal(version, vFile)
   assert.equal(displayVersion, `v${vFile}`)
