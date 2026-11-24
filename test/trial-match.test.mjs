@@ -103,3 +103,14 @@ test('Workbench.trialMatch 返回诚实声明（未核实）', () => {
     rmSync(dir, { recursive: true, force: true })
   }
 })
+
+test('VulvarTrialMatch：健康人群 / 预防性疫苗试验判硬性条件不满足（不得 100%）', () => {
+  const M = loadMatcher()
+  const vaccine = { fullTitle: 'Evaluate the Efficacy, Immunogenicity and Safety of 9-valent HPV Recombinant Vaccine in Chinese Healthy Females', conditions: ['Vulvar Cancer'], studyType: 'INTERVENTIONAL', overallStatus: 'RECRUITING', hasChinaSite: true }
+  const s = M.score(M.items(vaccine, {}))
+  assert.equal(s.pct, 0)
+  assert.equal(s.tier, '硬性条件不满足')
+  const therapeutic = { fullTitle: 'Therapeutic vaccine for patients with Vulvar Cancer', conditions: ['Vulvar Cancer'], studyType: 'INTERVENTIONAL', overallStatus: 'RECRUITING', hasChinaSite: true }
+  const s2 = M.score(M.items(therapeutic, {}))
+  assert.notEqual(s2.tier, '硬性条件不满足')
+})

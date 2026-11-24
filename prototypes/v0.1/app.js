@@ -6,7 +6,7 @@
 ;(function (global) {
   'use strict'
 
-  var APP_INFO = { version: 'v0.1.1', build: '2026-11-24' }
+  var APP_INFO = { version: 'v0.1.2', build: '2026-11-24' }
 
   var PAGES = [
     ['dashboard', '看板', ['overview', 'alerts']],

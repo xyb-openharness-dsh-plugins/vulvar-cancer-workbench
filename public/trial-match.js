@@ -33,6 +33,19 @@
       req: '登记题目或适应症字段包含外阴肿瘤相关词条'
     })
 
+    /* ①b 受试人群红线：健康人群 / 预防性疫苗试验不是肿瘤患者治疗试验（2026-11-24 实测 9 价 HPV 疫苗试验误判 100%） */
+    var healthyPop = /healthy\s+(volunteer|participant|female|male|adult|subject|women|men)s?|健康(人群|志愿者|女性|男性|受试者)/i.test(haystack + ' ' + title)
+    var prophVaccine = /vaccin|疫苗/i.test(haystack + ' ' + title) && /immunogenicity|prophylactic|preventive|9-valent|nine-valent|nonavalent|quadrivalent|bivalent|免疫原性|预防性/i.test(haystack + ' ' + title) && !/therapeutic|treatment of|治疗性/i.test(haystack + ' ' + title)
+    if (healthyPop || prophVaccine) {
+      out.push({
+        state: '✕',
+        label: '受试人群为肿瘤患者（非健康人群 / 预防性疫苗试验）',
+        hard: true,
+        got: '题目/适应症提示：健康人群或预防性疫苗研究',
+        req: '本台只对照肿瘤患者治疗/随访类研究；预防性疫苗试验不适用已确诊患者'
+      })
+    }
+
     /* ② 研究类型偏好（建档确认后参与对照） */
     if (prefType !== 'all') {
       var wantInterv = prefType === 'interventional'
@@ -112,7 +125,7 @@
         m: comparable.length,
         unknown: unknown,
         tier: '硬性条件不满足',
-        reason: '未命中本台外阴肿瘤相关词条；仅作粗筛参考，登记状态未核实 · 快照 2026-11-23'
+        reason: '未满足硬性条件（疾病相关性或受试人群为肿瘤患者）；仅作粗筛参考，登记状态未核实 · 快照 2026-11-23'
       }
     }
     if (comparable.length < 2) {
